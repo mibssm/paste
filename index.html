@@ -154,7 +154,7 @@ select{background:var(--bg);border:1px solid var(--line);border-radius:6px;heigh
         <input id="codeIn" maxlength="6" placeholder="K7M2" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Paste code">
         <button class="btn" id="openBtn" style="height:44px">Open</button>
       </div>
-      <p class="note">Anyone with a code can read that paste. Codes have 4 letters or digits.</p>
+      <p class="note">Anyone with a code can read that paste. New codes have 4 letters or digits, and older pastes keep their 6-character codes.</p>
     </div>
     <div class="sec-recent">
       <h2>Recent on this device</h2>
@@ -237,8 +237,8 @@ select{background:var(--bg);border:1px solid var(--line);border-radius:6px;heigh
 const $ = s => document.querySelector(s);
 // No 0/O or 1/I so codes are easy to read out loud.
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-// New pastes get 4-character codes. Older 6-character codes keep working.
-const CODE_RE = /^(?:[A-HJ-NP-Z2-9]{4}|[A-HJ-NP-Z2-9]{6})$/;
+// New pastes get 4-character codes. Old 6-character codes and custom codes (2 to 6 letters or numbers) open too.
+const CODE_RE = /^[A-Z0-9]{2,6}$/;
 const MAX = 100000;
 const EXT = { javascript:'js', typescript:'ts', python:'py', java:'java', cpp:'cpp', csharp:'cs', go:'go', rust:'rs',
   php:'php', ruby:'rb', kotlin:'kt', swift:'swift', xml:'html', css:'css', json:'json', yaml:'yml', sql:'sql',
